@@ -27,7 +27,7 @@
       v.classList.add('is-ig');
       frame.replaceChildren(iframe('https://www.instagram.com/'+(im[1]==='reels'?'reel':im[1])+'/'+im[2]+'/embed'));
     }else if(mp){
-      var vd=document.createElement('video');vd.controls=true;vd.playsInline=true;vd.preload='metadata';vd.src=mp;
+      var vd=document.createElement('video');vd.controls=true;vd.playsInline=true;vd.preload='metadata';vd.setAttribute('playsinline','');vd.src=mp.replace(/ /g,'%20')+'#t=0.1';
       if(d.poster)vd.poster=d.poster;
       frame.replaceChildren(vd);
     }
@@ -53,7 +53,7 @@
       .from('.hx-title span',{yPercent:60,opacity:0,duration:1,stagger:.08},'-=1.1')
       .from('.hx-sub,.hx-cta',{y:24,opacity:0,duration:.8,stagger:.12},'-=.5')
       .from('.hx-stats div',{y:30,opacity:0,duration:.7,stagger:.1},'-=.5');
-    if(!touch) gsap.to('.hx-emblem',{yPercent:14,ease:'none',scrollTrigger:{trigger:'.hx',start:'top top',end:'bottom 20%',scrub:.5}});
+    if(!touch) gsap.to('.hx-emblem',{yPercent:-8,ease:'none',scrollTrigger:{trigger:'.hx',start:'top top',end:'bottom 20%',scrub:.5}});
     
   }
   // Motion: hitung angka & tombol magnetik

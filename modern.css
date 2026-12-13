@@ -163,3 +163,17 @@ img,svg,video{max-width:100%}
   .hx-title{margin-bottom:1.4rem}
   .hx-sub{margin-bottom:1.4rem}
 }
+
+/* v10: video Instagram (embed vertikal) & mp4 */
+.vid.is-ig{max-width:440px;width:100%}
+.vid.is-ig .vid-frame{aspect-ratio:auto;max-height:none;height:clamp(540px,150vw,720px);margin:0}
+.vid-frame video{object-fit:contain}
+@media(max-width:760px){.vid.is-ig{max-width:none}}
+.vid:not(.is-ig){max-width:780px}
+
+/* v11: beri jarak logo hero dengan bar statistik di bawahnya (desktop/tablet) */
+@media(min-width:761px){
+  /* ukuran logo mengikuti tinggi layar yang tersisa di antara menu atas dan bar statistik */
+  .hx{--em:min(36vw,540px,calc((100svh - 330px)/1.1))}
+  .hx-emblem{width:var(--em);margin-top:calc(var(--em)/-2 - 57px)}
+}
