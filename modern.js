@@ -9,6 +9,29 @@
     var s=document.createElement('span');s.className='member-ig';s.textContent='@'+u.split('?')[0];
     var t=m.querySelector('.member-text');if(t)t.appendChild(s);
   });
+  // video program kerja per divisi: YouTube / Instagram / file mp4 (dimuat saat diklik)
+  document.querySelectorAll('.vid').forEach(function(v){
+    var d=v.dataset,frame=v.querySelector('.vid-frame');if(!frame)return;
+    var yt=(d.youtube||'').trim(),ig=(d.instagram||'').trim(),mp=(d.mp4||'').trim();
+    function iframe(src){var f=document.createElement('iframe');f.src=src;f.title=d.title||'Video';f.loading='lazy';f.allowFullscreen=true;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';return f}
+    if(yt){
+      var m=yt.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/),id=m?m[1]:(/^[\w-]{11}$/.test(yt)?yt:'');
+      if(!id)return;
+      var b=document.createElement('button');b.type='button';b.className='vid-play';b.setAttribute('aria-label','Putar video '+(d.title||''));
+      b.style.backgroundImage='url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)';
+      b.innerHTML='<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>';
+      b.addEventListener('click',function(){frame.replaceChildren(iframe('https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0'))});
+      frame.replaceChildren(b);
+    }else if(ig){
+      var im=ig.match(/instagram\.com\/(p|reel|reels|tv)\/([\w-]+)/);if(!im)return;
+      v.classList.add('is-ig');
+      frame.replaceChildren(iframe('https://www.instagram.com/'+(im[1]==='reels'?'reel':im[1])+'/'+im[2]+'/embed'));
+    }else if(mp){
+      var vd=document.createElement('video');vd.controls=true;vd.playsInline=true;vd.preload='metadata';vd.src=mp;
+      if(d.poster)vd.poster=d.poster;
+      frame.replaceChildren(vd);
+    }
+  });
   if(!window.gsap) return;
   gsap.registerPlugin(ScrollTrigger);
   var lenis;
