@@ -128,3 +128,38 @@ img,svg,video{max-width:100%}
   background:repeating-linear-gradient(135deg,rgba(63,159,224,.06) 0 14px,transparent 14px 28px)}
 .vid-empty svg{width:40px;height:40px;fill:var(--muted);opacity:.6}
 .vid figcaption{padding:12px 16px;font-weight:600;color:var(--head);font-size:.95rem}
+
+/* v8: hero desktop dua kolom (teks kiri, logo kanan) agar tulisan HIMASTA tidak menutupi logo */
+@media(min-width:761px){
+  .hx{--em:min(36vw,540px,60svh);justify-content:flex-start}
+  .hx-emblem{width:var(--em);right:max(4vw,24px);margin-top:calc(var(--em)/-2 - 24px)}
+  .hx-body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+    width:54vw;max-width:54vw;margin-top:0;padding-top:calc(66px + 2.5rem);padding-bottom:2.5rem}
+  .hx-title{width:100%;font-size:clamp(2.2rem,5.9vw,6.4rem);padding-bottom:1.4rem;margin-bottom:1.6rem}
+  .hx-title::after{content:"";position:absolute;left:0;bottom:0;width:min(34%,240px);height:3px;border-radius:3px;
+    background:linear-gradient(90deg,#38a0f0,rgba(56,160,240,0))}
+  .hx-sub{max-width:100%}
+}
+@media(min-width:761px) and (max-width:1100px){.hx-sub{letter-spacing:.24em;font-size:.74rem}}
+@media(min-width:761px){.hx-emblem{width:var(--em);margin-top:calc(var(--em)/-2 - 24px)}}
+
+/* v8: logo hidup (melayang, cahaya berdenyut, satelit mengorbit) */
+.hx-orbit{position:absolute;inset:-5%;border-radius:50%;animation:hxspin 14s linear infinite;pointer-events:none}
+.hx-orbit i{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;
+  background:#7cc4f4;box-shadow:0 0 14px 4px rgba(124,196,244,.8),0 0 36px 8px rgba(56,160,240,.45)}
+.hx-emblem img{animation:hxfloat 7s ease-in-out infinite}
+@keyframes hxfloat{
+  0%,100%{transform:translateY(0) scale(1.02);box-shadow:0 0 50px 4px rgba(40,130,225,.5),0 0 0 2px rgba(124,196,244,.7)}
+  50%{transform:translateY(-10px) scale(1.02);box-shadow:0 0 70px 10px rgba(56,160,240,.65),0 0 0 2px rgba(124,196,244,.9)}
+}
+@media(max-width:760px),(prefers-reduced-motion:reduce){.hx-orbit{animation:none}.hx-orbit i{display:none}.hx-emblem img{animation:none}}
+
+/* v9: hero HP disusun berurutan (logo lalu tulisan), tidak lagi bergantung pada tinggi layar */
+@media(max-width:760px){
+  .hx{justify-content:flex-start;padding-top:calc(66px + 1.6rem)}
+  .hx-emblem{position:relative;top:auto;left:auto;right:auto;z-index:0;flex:none;
+    width:min(62vw,300px,34svh);margin:.4rem auto 2rem}
+  .hx-body{flex:1;display:flex;flex-direction:column;justify-content:center;margin-top:0;padding-top:0;padding-bottom:2.2rem}
+  .hx-title{margin-bottom:1.4rem}
+  .hx-sub{margin-bottom:1.4rem}
+}
